@@ -109,9 +109,15 @@ def resolve(root: Path, page: Path, link: str) -> tuple[Path | None, str]:
 
 def check_site(root: Path) -> list[str]:
     root = root.resolve()
+    if not root.is_dir():
+        return [f"{root}: no such directory"]
+    paths = sorted(root.rglob("*.html"))
+    if not paths:
+        return [f"{root}: holds no pages"]
+
     pages: dict[Path, Page] = {}
     errors: list[str] = []
-    for path in sorted(root.rglob("*.html")):
+    for path in paths:
         page = Page()
         page.feed(path.read_text(encoding="utf-8"))
         errors += [f"{path.relative_to(root)}: {error}" for error in page.finish()]

@@ -22,8 +22,14 @@ ABOUT_PAGE = """<!doctype html>
 
 
 class CheckSiteTest(unittest.TestCase):
+    def temporary_directory(self) -> Path:
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        return Path(directory.name)
+
     def site(self, pages: dict[str, str]) -> Path:
-        root = Path(tempfile.mkdtemp()) / "site"
+        root = self.temporary_directory() / "site"
+        root.mkdir()
         (root.parent / "outside.html").write_text(GOOD_PAGE, encoding="utf-8")
         for name, content in pages.items():
             path = root / name
@@ -38,6 +44,14 @@ class CheckSiteTest(unittest.TestCase):
 
     def test_good_site_passes(self) -> None:
         self.assertEqual(check_site(self.good_site()), [])
+
+    def test_missing_root_fails(self) -> None:
+        root = self.temporary_directory() / "absent"
+        self.assertEqual(check_site(root), [f"{root.resolve()}: no such directory"])
+
+    def test_root_without_pages_fails(self) -> None:
+        root = self.site({"style.css": ""})
+        self.assertEqual(check_site(root), [f"{root.resolve()}: holds no pages"])
 
     def test_missing_page_fails(self) -> None:
         page = GOOD_PAGE.replace("/about/", "/missing/")
