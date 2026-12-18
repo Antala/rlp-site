@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Developers · Refugee Language Project</title>
+  <meta name="description" content="The Refugee Language Project repositories, how they fit together, the contracts between them, their licences and how to contribute.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="site-name" href="/">Refugee Language Project</a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="/">Overview</a></li>
+          <li><a href="/communities/">Communities</a></li>
+          <li><a href="/developers/" aria-current="page">Developers</a></li>
+          <li><a href="/further-information/">Further information</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <h1>For developers</h1>
+    <p class="lead">The software is open source and lives in a handful of repositories on GitHub. Each one's README is the source of truth for what it does; this page shows how they fit together.</p>
+
+    <h2 id="repositories">The repositories</h2>
+    <dl class="repos">
+      <dt><a href="https://github.com/Antala/rlp-app">rlp-app</a></dt>
+      <dd>The phone app, being published as <a href="https://wordsfromhome.app">Words from Home</a>. Flutter, for Android and iOS. It works offline: phrasebook, pictures to point at, consent, recording, checking, on-device transcription, withdrawal, export, and uploads to a server.</dd>
+
+      <dt><a href="https://github.com/Antala/rlp-backend">rlp-backend</a></dt>
+      <dd>The server phones upload to, in Go. It serves the device API and an admin dashboard with a role for each person, carries out withdrawals, takes snapshots for training, keeps daily backups, and publishes and checks the language pack. It deploys with Docker, Kubernetes, or OpenTofu on Scaleway.</dd>
+
+      <dt><a href="https://github.com/Antala/rlp-asr">rlp-asr</a></dt>
+      <dd>A Python command-line tool for speech models. It fetches and runs existing models and scores them by character and word error rate, turns exports and snapshots into consented training datasets, fine-tunes and compares models, prepares an approved model for phones, and traces a withdrawn speaker to every model trained on them.</dd>
+
+      <dt><a href="https://github.com/Antala/rlp-docs">rlp-docs</a></dt>
+      <dd>Templates for communities: consent, stewardship, server roles, data flow, provider selection, the decisions to make first, the first meetings, and how to write a language pack, with a starter pack. See <a href="/communities/#templates">Communities</a>.</dd>
+
+      <dt><a href="https://github.com/Antala/rlp-wordsfromhome-site">rlp-wordsfromhome-site</a></dt>
+      <dd>The app's own website, at <a href="https://wordsfromhome.app">wordsfromhome.app</a>.</dd>
+
+      <dt><a href="https://github.com/Antala/rlp-site">rlp-site</a></dt>
+      <dd>This website.</dd>
+    </dl>
+
+    <h2 id="how-they-fit">How they fit together</h2>
+    <ol class="flow">
+      <li>A speaker registers with consent and records on a phone running <strong>rlp-app</strong>. Recordings of speakers who allowed only the phrasebook stay on the phone.</li>
+      <li>Once the phone has joined the community's server, it uploads the rest to <strong>rlp-backend</strong>, along with the withdrawal of every speaker it has sent there.</li>
+      <li>A snapshot of what the server holds, a zip in the app's export format, is imported with <strong>rlp-asr</strong>, which keeps only recordings whose speaker allowed training and builds a dataset from them.</li>
+      <li>rlp-asr splits the dataset by speaker, fine-tunes a model, and compares it with the current one on held-out speakers. Once a person approves it, rlp-asr writes the language pack's entry for the model and a model card.</li>
+      <li>The server publishes the new version of the language pack. Phones that added the language from that server take it up on a network without a data limit, or on any network once the volunteer allows mobile data, and offer the model for download, to transcribe recordings on the phone.</li>
+    </ol>
+
+    <h2 id="contracts">The contracts between them</h2>
+    <p>Three formats are shared between repositories. A change to any of them is made in every repository it touches.</p>
+
+    <h3>Export format</h3>
+    <p>A zip of JSON Lines files for recordings, speakers and checks, with the audio as 16 kHz mono WAV. The app writes it as an export, the server writes it as a snapshot, and <code>rlp-asr import-export</code> reads it. It is defined in the <a href="https://github.com/Antala/rlp-app#export-format">rlp-app README</a>.</p>
+
+    <h3>Upload API</h3>
+    <p>The device API phones use to join a server and upload. Its bodies are the export's own rows, audio is a plain <code>PUT</code>, and unknown fields are refused, so a new field is a change in every repository. It is defined in <a href="https://github.com/Antala/rlp-backend/blob/main/docs/api.md">rlp-backend's <code>docs/api.md</code></a>.</p>
+
+    <h3>Language pack format</h3>
+    <p>A <code>pack.json</code> and the files it lists, each with its size and SHA-256. The app installs and reads it, the server checks and serves it, rlp-docs describes it for pack writers in <a href="https://github.com/Antala/rlp-docs/blob/main/templates/language-pack.md"><code>templates/language-pack.md</code></a>, and rlp-asr writes a pack's <code>asr_models</code> entry.</p>
+
+    <p>rlp-backend's tests check two of these across repositories: that a snapshot from a running server passes <code>rlp-asr import-export</code>, and that the app installs language packs as the server publishes them.</p>
+
+    <h2 id="licences">Licences</h2>
+    <ul>
+      <li><strong>Code:</strong> AGPL-3.0, in rlp-app, rlp-backend and rlp-asr.</li>
+      <li><strong>Templates and websites:</strong> CC BY 4.0, in rlp-docs, rlp-wordsfromhome-site and rlp-site.</li>
+      <li><strong>Model weights</strong> keep their upstream licences. Meta Omnilingual ASR, the default speech model, is Apache-2.0, and is downloaded separately, never bundled with the app.</li>
+      <li><strong>Meta MMS</strong> is CC-BY-NC 4.0, so it is only ever an optional download: an optional backend in rlp-asr for internal evaluation, never redistributed and never a required dependency.</li>
+      <li><strong>Fine-tuned models</strong> are derived from community voices. Their licence, and whether they may be published at all, is the community's decision.</li>
+      <li><strong>Community recordings and text</strong> are under a licence the community agrees.</li>
+    </ul>
+    <p>Each repository lists the licences of what it bundles, such as fonts, pictures and phrases, in its README.</p>
+
+    <h2 id="contributing">Contributing</h2>
+    <p>Issues are welcome on rlp-app, rlp-backend, rlp-asr and rlp-docs: bugs, questions and ideas. Pull requests are accepted from collaborators.</p>
+    <p>Each README explains how to build the repository and run its tests, usually with <code>make test</code>.</p>
+    <div class="panel">
+      <p>Never put recordings, transcripts, consent, speaker numbers or anything else from a speaker in an issue, a pull request or a test. Tests use generated audio and made-up text.</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Refugee Language Project, published by Antala.</p>
+      <p><a href="https://wordsfromhome.app">Words from Home</a> · <a href="https://github.com/Antala/rlp-site">Source on GitHub</a> · <a href="/further-information/#licences">Text under CC BY 4.0</a></p>
+    </div>
+  </footer>
+</body>
+</html>

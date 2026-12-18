@@ -1,0 +1,10 @@
+// Serves public/ as Cloudflare Workers static assets, with no Worker script.
+{
+  "name": "rlp-site",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./public",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}
