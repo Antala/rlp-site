@@ -32,7 +32,7 @@ It checks that every page is well-formed HTML, with every element closed explici
 
 ## How it is served
 
-Cloudflare serves `public/` as Workers static assets, with no Worker script, as `wrangler.jsonc` sets out. An address such as `/developers/` serves `public/developers/index.html`, and an address with no file serves `public/404.html` with status 404.
+Cloudflare serves `public/` at refugeelanguageproject.org as Workers static assets, with no Worker script, as `wrangler.jsonc` sets out. Deploy with `npx wrangler deploy`. An address such as `/developers/` serves `public/developers/index.html`, and an address with no file serves `public/404.html` with status 404.
 
 `public/_headers` gives every response a Content-Security-Policy that allows only this site's own stylesheet and images, no referrer, `nosniff`, and Strict-Transport-Security, so browsers use HTTPS only. Python's preview server ignores it.
 
