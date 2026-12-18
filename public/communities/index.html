@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Communities: start your own language · Refugee Language Project</title>
+  <meta name="description" content="How a community starts its own language with the Refugee Language Project software.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="site-name" href="/">Refugee Language Project</a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="/">Overview</a></li>
+          <li><a href="/communities/" aria-current="page">Communities</a></li>
+          <li><a href="/developers/">Developers</a></li>
+          <li><a href="/further-information/">Further information</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <h1>Start your own language</h1>
+    <p class="lead">The same app serves any community. A community can add its own language, and start a phrasebook in it, without a developer. Speech tools trained on its recordings come later, and training a model needs technical help.</p>
+    <p>This page gives the outline. The <a href="#templates">templates</a> give the detail, for community leaders, organisers and whoever will run the server.</p>
+
+    <div class="panel">
+      <p>Nothing is recorded until the community has made its decisions and agreed them in writing: which variety of the language, which script, who holds the data, and the licence it is shared under. The software makes none of these choices for you.</p>
+    </div>
+
+    <h2>What a community sets up</h2>
+    <ol class="steps">
+      <li>
+        <h3>A language pack</h3>
+        <p>The language lives in a language pack: a data file listing the phrases, things to point at and topics, with its own font, pictures and consent recordings. Phones download it from the community's server or another web address, and check every file before they use it. When the pack changes, phones take up the new version from the address the pack came from, with no new version of the app. They look for it on a network without a data limit, or on any network once the volunteer allows mobile data.</p>
+      </li>
+      <li>
+        <h3>Its own server</h3>
+        <p>Phones upload to a server the community chooses, run for the organisation that holds the data. It checks consent, carries out withdrawals, takes snapshots of the data for training and publishes the language pack. Its dashboard gives each person a role, such as operator, data steward, privacy officer or guardian, and never shows recording text, audio or a list of speakers. It can run with Docker on one server, on Kubernetes, or on Scaleway set up with OpenTofu.</p>
+      </li>
+      <li>
+        <h3>Consent on the phone</h3>
+        <p>Nobody can be recorded until they have registered, and registering means giving consent on the phone. The speaker hears and reads the explanation in their own variety of the language where the language pack has an explanation for it, otherwise in English, answers each consent choice one by one, such as use in the phrasebook or for training, and confirms aloud. They are given a random speaker number to keep. No name, phone number or location is stored.</p>
+      </li>
+      <li>
+        <h3>Withdrawal everywhere</h3>
+        <p>A speaker can withdraw at any time with their number. The phone deletes their recordings, spoken consent and checks, and tells the server, which in one step deletes their audio, spoken consent, recordings and every check touching them. It keeps only a note of the speaker number, variety, the day they consented and the day they withdrew, so the speaker is never uploaded again. Backups age out within 30 days, and a restored backup applies the withdrawal again. The server keeps a register of the snapshots taken, so the ones holding the speaker can be destroyed. The training tools list every dataset holding the speaker and every model trained on them. Removing one voice from a trained model is not practical and a model already given out cannot be recalled, so whether and when to retrain is the community's decision.</p>
+      </li>
+      <li>
+        <h3>Its own data licence</h3>
+        <p>The community decides who else may use its recordings and text, and on what terms, and whether models trained on its voices may be published at all. There is no default.</p>
+      </li>
+    </ol>
+
+    <h2 id="templates">The templates</h2>
+    <p>The <a href="https://github.com/Antala/rlp-docs">rlp-docs</a> templates are free to copy and adapt under CC BY 4.0. Each file stands on its own, and every choice the community must make is marked, with no defaults. Use them in this order:</p>
+    <ol>
+      <li><a href="https://github.com/Antala/rlp-docs/blob/main/templates/community-questions.md">Community questions</a>: the decisions to make before anyone is recorded. Read it first.</li>
+      <li><a href="https://github.com/Antala/rlp-docs/blob/main/templates/meeting-outline.md">Meeting outline</a>: how to brief organisers and run a community meeting to make those decisions.</li>
+      <li><a href="https://github.com/Antala/rlp-docs/blob/main/templates/consent.md">Consent</a>: what a speaker is told and agrees to, on the phone.</li>
+      <li><a href="https://github.com/Antala/rlp-docs/blob/main/templates/stewardship.md">Stewardship</a>: who holds the data, who decides, and how that can pass to the community.</li>
+      <li><a href="https://github.com/Antala/rlp-docs/blob/main/templates/server-roles.md">Server roles</a>: which dashboard role each person holds, and what each can see.</li>
+      <li><a href="https://github.com/Antala/rlp-docs/blob/main/templates/data-flow.md">Data flow</a>: where the data goes, from the phone to a trained model, and how a withdrawal reaches every copy.</li>
+      <li><a href="https://github.com/Antala/rlp-docs/blob/main/templates/provider-selection.md">Provider selection</a>: how to choose the company that stores the data and trains the models.</li>
+      <li><a href="https://github.com/Antala/rlp-docs/blob/main/templates/language-pack.md">Language pack</a>: how to write the pack phones download, check it and publish it, starting from the <a href="https://github.com/Antala/rlp-docs/blob/main/templates/language-pack-starter/pack.json">starter pack</a>.</li>
+    </ol>
+    <p>None of this is legal advice. Check the legal parts with a lawyer in your own country.</p>
+
+    <div class="panel">
+      <p>Never put a speaker's name, voice, transcript, phone number, location or consent in a template, a repository, an issue or a message. A speaker is known only by the random number the app gives them.</p>
+    </div>
+
+    <h2>Talk to us</h2>
+    <p>If your community is thinking of starting its own language, see <a href="/further-information/#contact">contact</a>.</p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Refugee Language Project, published by Antala.</p>
+      <p><a href="https://wordsfromhome.app">Words from Home</a> · <a href="https://github.com/Antala/rlp-site">Source on GitHub</a> · <a href="/further-information/#licences">Text under CC BY 4.0</a></p>
+    </div>
+  </footer>
+</body>
+</html>

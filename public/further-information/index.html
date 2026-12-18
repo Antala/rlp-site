@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Further information · Refugee Language Project</title>
+  <meta name="description" content="Licences, the research basis and contact for the Refugee Language Project.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="site-name" href="/">Refugee Language Project</a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="/">Overview</a></li>
+          <li><a href="/communities/">Communities</a></li>
+          <li><a href="/developers/">Developers</a></li>
+          <li><a href="/further-information/" aria-current="page">Further information</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <h1>Further information</h1>
+
+    <h2 id="licences">Licences</h2>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Licences table">
+      <table>
+        <thead>
+          <tr><th scope="col">What</th><th scope="col">Licence</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>The software: app, server and model tools</td><td>AGPL-3.0</td></tr>
+          <tr><td>The community templates and this website</td><td>CC BY 4.0</td></tr>
+          <tr><td>Speech models the software downloads</td><td>Their own upstream licences. The default model is Apache-2.0. Meta MMS is CC-BY-NC 4.0, so it is only ever an optional download.</td></tr>
+          <tr><td>Community recordings, text and trained models</td><td>Decided by the community</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The <a href="/developers/#licences">developers page</a> has the detail.</p>
+    <p>You may copy and change the text of this website for any purpose under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, as long as you credit the Refugee Language Project.</p>
+
+    <h2 id="research">The research basis</h2>
+    <p>The project builds on open speech research rather than starting from nothing, and measures before it claims.</p>
+    <ul>
+      <li><strong>Open multilingual models.</strong> The default speech model is Meta's Omnilingual ASR, an openly licensed multilingual model, run on the phone with sherpa-onnx. A community's own recordings can then fine-tune it for their language, though fine-tuning cannot add a character the model does not already have.</li>
+      <li><strong>Measured, not assumed.</strong> How well a model understands a language is measured as its character and word error rate on consented recordings, never taken on trust. A fine-tuned model is compared with the current one on speakers held out from training, so no voice is both trained and tested on, and reaches phones only once a person approves it. The <a href="https://github.com/Antala/rlp-asr/blob/main/docs/training-experiments.md">training experiments</a> behind the training defaults are published.</li>
+      <li><strong>Open phrases and pictures.</strong> The first language pack's phrases draw on the <a href="https://refugeephrasebook.de/">Refugee Phrasebook</a>, released under CC0, and its pictures to point at come from Wikimedia Commons, each in the public domain or under CC0 or CC BY.</li>
+      <li><strong>Data held for the community.</strong> Consent is given per use and can be withdrawn at any time, and the community decides who holds its data, who may use it, and how that can pass to a body of its own. The <a href="/communities/#templates">templates</a> set this out.</li>
+    </ul>
+
+    <h2 id="publisher">Who publishes it</h2>
+    <p>The Refugee Language Project is published by <a href="https://antala.co.nz">Antala</a>.</p>
+
+    <h2 id="contact">Contact</h2>
+    <!-- TODO: contact address -->
+    <p class="notice">Contact details coming soon.</p>
+    <p>Until then, questions about the software are welcome as an issue on rlp-app, rlp-backend, rlp-asr or rlp-docs, listed on the <a href="/developers/#repositories">developers page</a>. Issues are public: never put anything from a speaker in one.</p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Refugee Language Project, published by Antala.</p>
+      <p><a href="https://wordsfromhome.app">Words from Home</a> · <a href="https://github.com/Antala/rlp-site">Source on GitHub</a> · <a href="/further-information/#licences">Text under CC BY 4.0</a></p>
+    </div>
+  </footer>
+</body>
+</html>
